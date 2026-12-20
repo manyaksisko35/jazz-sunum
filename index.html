@@ -123,6 +123,13 @@ html,body{overflow-x:clip}
 @keyframes mflipout{to{transform:rotateY(90deg);opacity:.2}}
 @keyframes mflipin{from{opacity:1;transform:rotateY(-90deg)}to{opacity:1;transform:rotateY(0)}}
 </style>
+<style>
+.samp{position:relative;overflow:hidden}
+.samp>.wrap{position:relative;z-index:2}
+.mpcbg{position:absolute;right:-9%;top:70px;width:min(820px,72%);height:600px;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.mpcbg.on{opacity:.8}
+@media (max-width:860px){.mpcbg{right:-35%;top:150px;width:140%;height:440px}.mpcbg.on{opacity:.3}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -539,5 +546,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 <script src="app.js"></script>
 <script src="scratch.js"></script>
 <script src="doom.js"></script>
+<script src="mpc.js"></script>
 </body>
 </html>
