@@ -100,6 +100,18 @@ html,body{overflow-x:clip}
 .vwrap.used .vhint{opacity:0}
 @media (max-width:760px){.vwrap{max-width:280px;order:-1}}
 </style>
+<style>
+.doomalb{position:relative}
+.doomalb .bolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.doomflash{position:absolute;inset:-40px;background:radial-gradient(ellipse at 30% 45%,rgba(120,255,160,.55),rgba(60,255,120,.12) 55%,transparent 75%);opacity:0;pointer-events:none;z-index:4;mix-blend-mode:screen}
+.doomalb.hit .doomflash{animation:dflash .55s ease-out}
+.doomalb.hit .ph.mask img{animation:dshake .45s steps(2,end),dglow .6s ease-out}
+.doomalb .ph.mask{cursor:crosshair}
+@keyframes dflash{0%{opacity:1}12%{opacity:.15}22%{opacity:.9}100%{opacity:0}}
+@keyframes dshake{0%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,2px)}100%{transform:translate(0,0)}}
+@keyframes dglow{0%{filter:drop-shadow(0 0 40px #5CFF8A) brightness(1.5)}100%{filter:drop-shadow(0 0 0 transparent) brightness(1)}}
+@media (prefers-reduced-motion:reduce){.doomflash,.doomalb .bolts{display:none}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -515,5 +527,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 <footer><div class="wrap">GEAR 210, Origins of Jazz Music. Pelin Kapankaya, 20240103043. Song previews from the Apple iTunes Search API.</div></footer>
 <script src="app.js"></script>
 <script src="scratch.js"></script>
+<script src="doom.js"></script>
 </body>
 </html>
