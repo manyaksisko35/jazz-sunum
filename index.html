@@ -92,6 +92,14 @@ html,body{overflow-x:clip}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>
+.vwrap{position:relative;justify-self:center;width:100%;max-width:460px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.vwrap.grab{cursor:grabbing}
+.vwrap img{display:block;width:100%;touch-action:none;-webkit-user-drag:none}
+.vhint{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--ink);color:var(--cream);font:600 13px var(--body,sans-serif);padding:7px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.vwrap.used .vhint{opacity:0}
+@media (max-width:760px){.vwrap{max-width:280px;order:-1}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -506,5 +514,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 </ul></div></section>
 <footer><div class="wrap">GEAR 210, Origins of Jazz Music. Pelin Kapankaya, 20240103043. Song previews from the Apple iTunes Search API.</div></footer>
 <script src="app.js"></script>
+<script src="scratch.js"></script>
 </body>
 </html>
