@@ -40,7 +40,7 @@ function setFx(){var on=innerWidth>860&&innerHeight>=600;if(on===fx&&(!on||sec.s
 function fly(){setFx();if(!fx){T=1;return}
   var r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,P=cl(-r.top/run);
   var a=ez(P/.42),w=innerWidth,q=sr.getBoundingClientRect(),st=stage.getBoundingClientRect();
-  var dx=(w/2)-(q.left+q.width/2),dy=(st.top+st.height/2)-(q.top+q.height/2),s0=Math.min(1.45,(w*.46)/q.width);
+  var dx=(w/2)-(q.left+q.width/2),dy=(st.top+st.height/2)-(q.top+q.height/2)-q.height*.06,s0=Math.min(1.45,(w*.46)/q.width);
   T=a;
   box.style.transform='translate3d('+((1-a)*dx).toFixed(1)+'px,'+((1-a)*dy).toFixed(1)+'px,0) scale('+(1+(s0-1)*(1-a)).toFixed(3)+')';
   if(intro){var f=ez((P-.1)/.28);intro.style.opacity=(1-f).toFixed(3);intro.style.transform='translateY('+(-f*60).toFixed(1)+'px) scale('+(1-f*.18).toFixed(3)+')'}
