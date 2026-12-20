@@ -159,6 +159,17 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 .rail a:hover::after{opacity:1;transform:translate(0,-50%)}
 @media (max-width:1100px),(max-height:520px){.rail{display:none}}
 </style>
+<style>
+.samp{overflow:clip}
+.samp .sgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.samp .sl{padding-bottom:18vh}
+.samp .sl .cards{margin-top:34px;gap:26px}
+.samp .sl .card{min-height:190px}
+.samp .sr{position:relative;align-self:stretch}
+.samp .sl .cards{grid-template-columns:1fr}
+.samp .sr .photo.mpcbox{position:sticky;top:16vh;width:min(560px,100%);margin:0 0 0 auto;flex:none}
+@media (max-width:860px){.samp .sgrid{grid-template-columns:1fr;gap:10px}.samp .sl{padding-bottom:0}.samp .sr{order:-1}.samp .sr .photo.mpcbox{position:relative;top:auto;width:min(420px,100%);margin:0 auto}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -261,14 +272,14 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 .samp .photo img{width:240px;height:auto}
 @media (max-width:860px){.samp .cards{grid-template-columns:1fr}.samp .top{flex-direction:column;align-items:flex-start}}
 </style>
-<section class="sec samp" id="sampling"><div class="wrap">
-<div class="top"><div><h2>Sampling turned old jazz records into new beats</h2><p class="lead" style="margin-bottom:0">It started with two copies of one record, then machines took over.</p></div>
-<div class="photo mpcbox"><img class="mpcposter" src="img/mpc-one-plus-poster.webp" alt="A 3D model of the Akai MPC ONE+ sampler with a grid of drum pads" width="750" height="615"></div></div>
-<div class="cards" style="margin-top:28px">
+<section class="sec samp" id="sampling"><div class="wrap sgrid">
+<div class="sl"><h2>Sampling turned old jazz records into new beats</h2><p class="lead" style="margin-bottom:0">It started with two copies of one record, then machines took over.</p><div class="cards">
 <div class="card"><span class="k">1973</span><h3>Loop the break</h3><p>DJ Kool Herc plays the same drum break from two copies of a record to keep the dancers going.</p></div>
 <div class="card"><span class="k">Late 1980s</span><h3>Record it, chop it, loop it</h3><p>Samplers like the SP-1200 and the MPC let producers capture a slice of a record and replay it as a beat.</p></div>
 <div class="card"><span class="k">Crate-digging</span><h3>Jazz LPs were a goldmine</h3><p>Producers hunted old records for drum breaks, bass lines and horn riffs. Jazz had all three.</p></div>
-</div></div></section>
+</div></div>
+<div class="sr"><div class="photo mpcbox"><img class="mpcposter" src="img/mpc-one-plus-poster.webp" alt="A 3D model of the Akai MPC ONE+ sampler with a grid of drum pads" width="750" height="615"></div></div>
+</div></section>
 
 <style>
 .jr{background:var(--ink2)}
