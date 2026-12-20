@@ -170,6 +170,21 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 .samp .sr .photo.mpcbox{position:sticky;top:12vh;width:min(560px,100%,85vh);margin:0 0 0 auto;flex:none}
 @media (max-width:860px){.samp .sgrid{grid-template-columns:1fr;gap:10px}.samp .sl{padding-bottom:0}.samp .sr{order:-1}.samp .sr .photo.mpcbox{position:relative;top:auto;width:min(420px,100%);margin:0 auto}}
 </style>
+<style>
+.samp .sintro{display:none}
+.samp.fx{padding:0;height:calc(100vh + var(--run,900px));overflow:visible}
+.samp.fx .sstage{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;padding:64px 0 16px;box-sizing:border-box}
+.samp.fx .sgrid{width:100%;position:relative;z-index:3}
+.samp.fx .sl{padding-bottom:0}
+.samp.fx .sl h2{font-size:clamp(30px,4vw,52px)}
+.samp.fx .sl .lead{margin-bottom:0}
+.samp.fx .sl .cards{margin-top:18px;gap:10px}
+.samp.fx .sl .card{min-height:0;padding:14px 22px}.samp.fx .sl .card p{font-size:14px}.samp.fx .sl .card h3{font-size:20px}
+.samp.fx .sr .photo.mpcbox{position:relative;top:auto;transition:none!important;will-change:transform}
+.samp.fx .sl>*,.samp.fx .sl .card{transition:none!important}
+.samp.fx .sintro{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;z-index:1;pointer-events:none;padding:0 6vw}
+.samp.fx .sintro span{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.98;letter-spacing:.01em;font-size:clamp(40px,7.2vw,112px);color:var(--cream);max-width:15ch;will-change:transform,opacity}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -272,14 +287,16 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 .samp .photo img{width:240px;height:auto}
 @media (max-width:860px){.samp .cards{grid-template-columns:1fr}.samp .top{flex-direction:column;align-items:flex-start}}
 </style>
-<section class="sec samp" id="sampling"><div class="wrap sgrid">
+<section class="sec samp" id="sampling"><div class="sstage"><div class="wrap sgrid">
 <div class="sl"><h2>Sampling turned old jazz records into new beats</h2><p class="lead" style="margin-bottom:0">It started with two copies of one record, then machines took over.</p><div class="cards">
 <div class="card"><span class="k">1973</span><h3>Loop the break</h3><p>DJ Kool Herc plays the same drum break from two copies of a record to keep the dancers going.</p></div>
 <div class="card"><span class="k">Late 1980s</span><h3>Record it, chop it, loop it</h3><p>Samplers like the SP-1200 and the MPC let producers capture a slice of a record and replay it as a beat.</p></div>
 <div class="card"><span class="k">Crate-digging</span><h3>Jazz LPs were a goldmine</h3><p>Producers hunted old records for drum breaks, bass lines and horn riffs. Jazz had all three.</p></div>
 </div></div>
 <div class="sr"><div class="photo mpcbox"><img class="mpcposter" src="img/mpc-one-plus-poster.webp" alt="A 3D model of the Akai MPC ONE+ sampler with a grid of drum pads" width="750" height="615"></div></div>
-</div></section>
+</div>
+<div class="sintro" aria-hidden="true"><span>Sampling turned old jazz records into new beats</span></div></div>
+</section>
 
 <style>
 .jr{background:var(--ink2)}
