@@ -11,12 +11,14 @@ function boot(){
     return m.createMpc(cv,{url:'models/mpc-one-plus.glb',dracoPath:'vendor/draco/',still:reduce});
   }).then(function(a){
     api=a;(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){
-      if(lite())return;a.renderOnce();cv.classList.add('on');box.classList.add('live');if(visible&&!reduce)a.start()});return a;
+      if(lite())return;spin();a.renderOnce();cv.classList.add('on');box.classList.add('live');if(visible&&!reduce)a.start()});return a;
   }).catch(function(){if(cv)cv.remove();return null});
   return loading;
 }
+function spin(){if(!api)return;var r=box.getBoundingClientRect();api.setSpin(r.top<innerHeight*.55?1:0)}
+var tk=false;addEventListener('scroll',function(){if(tk||!api||!visible)return;tk=true;requestAnimationFrame(function(){tk=false;spin()})},{passive:true});
 function down(){if(api)api.stop();if(cv)cv.classList.remove('on');box.classList.remove('live')}
 addEventListener('lite',down);
 new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();this.disconnect()}},{rootMargin:'700px 0px'}).observe(box);
-new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(!api||lite())return;if(visible&&!reduce)api.start();else api.stop()},{threshold:.05}).observe(box);
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(!api||lite())return;if(visible&&!reduce){spin();api.start()}else api.stop()},{threshold:.05}).observe(box);
 })();
