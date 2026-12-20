@@ -126,15 +126,23 @@ html,body{overflow-x:clip}
 <style>
 .samp{position:relative;overflow:hidden}
 .samp>.wrap{position:relative;z-index:2}
-.mpcbg{position:absolute;right:-9%;top:70px;width:min(820px,72%);height:600px;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.mpcbg.on{opacity:.8}
-@media (max-width:860px){.mpcbg{right:-35%;top:150px;width:140%;height:440px}.mpcbg.on{opacity:.3}}
 </style>
 <style>
 .off,.off *{animation-play-state:paused!important}
 .tilt{will-change:auto}
 .hero .vwrap img{filter:none;will-change:transform}
 .vwrap{isolation:isolate}.vwrap::before{z-index:-1;content:"";position:absolute;left:10%;right:10%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.4),rgba(0,0,0,0) 70%);transform:translateY(22px);pointer-events:none}
+</style>
+<style>
+.samp .photo.mpcbox{background:none;padding:0;position:relative;width:min(500px,50%);aspect-ratio:1000/820;flex:none;margin:-30px -20px -10px 0}
+.samp .photo.mpcbox img.mpcposter,.samp .photo.mpcbox canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:opacity .7s}
+.samp .photo.mpcbox canvas{opacity:0;touch-action:pan-y;cursor:grab}
+.samp .photo.mpcbox canvas.on{opacity:1}
+.samp .photo.mpcbox.live img.mpcposter{opacity:0}
+@media (max-width:860px){.samp .photo.mpcbox{width:min(420px,100%);margin:0 auto}}
+html.lite .eqbg,html.lite .glow,html.lite .mad .rec,html.lite .progress{display:none!important}
+html.lite .marq div,html.lite .hero .cta,html.lite .tilt{animation:none!important;transition:none!important}
+html.lite .rv,html.lite .rl,html.lite .rr{transition-duration:.2s!important}
 </style>
 </head>
 <body>
@@ -240,7 +248,7 @@ html,body{overflow-x:clip}
 </style>
 <section class="sec samp" id="sampling"><div class="wrap">
 <div class="top"><div><h2>Sampling turned old jazz records into new beats</h2><p class="lead" style="margin-bottom:0">It started with two copies of one record, then machines took over.</p></div>
-<div class="photo"><img src="img/sampling-akai-mpc.jpg" alt="An Akai MPC sampler with a grid of drum pads" width="1000" height="827" loading="lazy"></div></div>
+<div class="photo mpcbox"><img class="mpcposter" src="img/mpc-one-plus-poster.webp" alt="A 3D model of the Akai MPC ONE+ sampler with a grid of drum pads" width="750" height="615"></div></div>
 <div class="cards" style="margin-top:28px">
 <div class="card"><span class="k">1973</span><h3>Loop the break</h3><p>DJ Kool Herc plays the same drum break from two copies of a record to keep the dancers going.</p></div>
 <div class="card"><span class="k">Late 1980s</span><h3>Record it, chop it, loop it</h3><p>Samplers like the SP-1200 and the MPC let producers capture a slice of a record and replay it as a beat.</p></div>
@@ -550,9 +558,10 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 </ul></div></section>
 <footer><div class="wrap">GEAR 210, Origins of Jazz Music. Pelin Kapankaya, 20240103043. Song previews from the Apple iTunes Search API.</div></footer>
 <script src="app.js"></script>
+<script src="perf.js"></script>
 <script src="scratch.js"></script>
 <script src="doom.js"></script>
 <script src="mpc.js"></script>
-<script src="perf.js"></script>
+
 </body>
 </html>

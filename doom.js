@@ -4,7 +4,9 @@ var alb=mask.closest('.album');alb.classList.add('doomalb');
 var cv=document.createElement('canvas');cv.className='bolts';alb.appendChild(cv);
 var fl=document.createElement('div');fl.className='doomflash';alb.appendChild(fl);
 var m3={api:null,ready:null,on:false,tried:false};
+function lt(){return document.documentElement.classList.contains('lite')}
 function boot3d(){
+  if(lt())return Promise.resolve(null);
   if(m3.tried)return m3.ready;m3.tried=true;
   m3.ready=import('./vendor/mask3d.js').then(function(mod){
     if(!mod.webglOK())throw new Error('nowebgl');
@@ -32,6 +34,7 @@ function bolt(x1,y1,x2,y2,disp,out){
   if(Math.random()<.22&&disp>12){var bx=mx+(Math.random()-.5)*disp*3,by=my+disp*(.8+Math.random());bolt(mx,my,bx,Math.min(H,by),disp/2.2,out)}
 }
 function strike(tx,ty){
+  if(lt())return;
   var mr=mask.getBoundingClientRect(),ar=alb.getBoundingClientRect();
   var cx=mr.left-ar.left+mr.width/2,cy=mr.top-ar.top+mr.height*.4;
   var n=1+Math.floor(Math.random()*3);
@@ -63,10 +66,10 @@ function storm(){
   if(Math.random()<.5)setTimeout(function(){if(visible)strike()},140+Math.random()*160);
   timer=setTimeout(storm,2200+Math.random()*2600);
 }
-size();addEventListener('resize',size);
+size();addEventListener('resize',size);addEventListener('lite',function(){if(m3.api)m3.api.stop()});
 if(!reduce){
   new IntersectionObserver(function(es){es.forEach(function(e){
-    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);setTimeout(turn3d,900);if(m3.on&&m3.api)m3.api.start();clearTimeout(timer);timer=setTimeout(storm,2600)}
+    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);setTimeout(turn3d,900);if(m3.on&&m3.api&&!lt())m3.api.start();clearTimeout(timer);timer=setTimeout(storm,2600)}
     else if(!v){visible=false;clearTimeout(timer);if(m3.api)m3.api.stop()}
   })},{threshold:.45}).observe(alb);
   new IntersectionObserver(function(es){if(es[0].isIntersecting){boot3d();this.disconnect()}},{rootMargin:'700px 0px'}).observe(alb);

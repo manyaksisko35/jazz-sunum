@@ -1,18 +1,22 @@
 (function(){
-var sec=document.getElementById('sampling');if(!sec)return;
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var cv=document.createElement('canvas');cv.className='mpcbg';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
-var api=null,loading=null,visible=false;
+var box=document.querySelector('#sampling .photo.mpcbox');if(!box)return;
+var root=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lite(){return root.classList.contains('lite')}
+var cv=null,api=null,loading=null,visible=false;
 function boot(){
-  if(loading)return loading;
+  if(loading||lite())return loading;
   loading=import('./vendor/mask3d.js').then(function(m){
     if(!m.webglOK())throw new Error('nowebgl');
+    cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');box.appendChild(cv);
     return m.createMpc(cv,{url:'models/mpc-one-plus.glb',dracoPath:'vendor/draco/',still:reduce});
   }).then(function(a){
-    api=a;(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){a.renderOnce();cv.classList.add('on');if(visible&&!reduce)a.start()});return a;
-  }).catch(function(){cv.remove();return null});
+    api=a;(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){
+      if(lite())return;a.renderOnce();cv.classList.add('on');box.classList.add('live');if(visible&&!reduce)a.start()});return a;
+  }).catch(function(){if(cv)cv.remove();return null});
   return loading;
 }
-new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();this.disconnect()}},{rootMargin:'800px 0px'}).observe(sec);
-new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(!api)return;if(visible&&!reduce)api.start();else api.stop()},{threshold:.05}).observe(sec);
+function down(){if(api)api.stop();if(cv)cv.classList.remove('on');box.classList.remove('live')}
+addEventListener('lite',down);
+new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();this.disconnect()}},{rootMargin:'700px 0px'}).observe(box);
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(!api||lite())return;if(visible&&!reduce)api.start();else api.stop()},{threshold:.05}).observe(box);
 })();
