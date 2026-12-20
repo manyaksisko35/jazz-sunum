@@ -24,8 +24,77 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* motion layer */
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--coral),var(--amber));z-index:50}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(240,168,58,.16),transparent 62%);opacity:0;transition:opacity .4s;will-change:transform}
+body.hasglow .glow{opacity:1}
+main,section,header,footer{position:relative;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(12deg)}}
+@keyframes bar{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,168,58,.55)}50%{box-shadow:0 0 0 18px rgba(240,168,58,0)}}
+/* hero */
+.hero{overflow:hidden}
+.hero .eqbg{position:absolute;left:0;right:0;bottom:0;height:46%;display:flex;align-items:flex-end;gap:6px;padding:0 6px;opacity:.16;pointer-events:none}
+.hero .eqbg i{flex:1;height:100%;background:var(--ink);transform-origin:50% 100%;transform:scaleY(.2);animation:bar 1.4s ease-in-out infinite}
+.hero .wrap{position:relative;z-index:2}
+.hero img{animation:spin 9s linear infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));transition:filter .3s}
+.hero img:hover{animation-duration:1.6s}
+.hero .cta{animation:pulse 2.4s infinite}
+.hero .kick,.hero .sub,.hero .by,.hero .cta{animation-name:pop;animation-duration:.9s;animation-fill-mode:backwards;animation-timing-function:cubic-bezier(.2,.9,.3,1.2)}
+.hero .kick{animation-delay:.1s}.hero .sub{animation-delay:.9s}.hero .by{animation-delay:1.1s}
+.hero .cta{animation:pop .9s 1.3s backwards cubic-bezier(.2,.9,.3,1.2),pulse 2.4s 2.4s infinite}
+/* marquee */
+.marq{background:var(--ink);overflow:hidden;border-block:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.marq.alt{background:var(--amber);color:var(--ink)}
+.marq div{display:inline-flex;gap:38px;animation:ticker 32s linear infinite;will-change:transform}
+.marq.alt div{animation-direction:reverse;animation-duration:40s}
+.marq span{font:700 clamp(28px,4.4vw,56px) var(--display);text-transform:uppercase;letter-spacing:.02em}
+.marq span:nth-child(even){color:var(--amber);-webkit-text-stroke:0}
+.marq.alt span:nth-child(even){color:var(--ink);opacity:.4}
+/* reveals */
+.js .rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rl{opacity:0;transform:translateX(-60px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rl.in{opacity:1;transform:none}
+.js .rr{opacity:0;transform:translateX(60px) rotate(3deg);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rr.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(112%) rotate(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.06s)}
+.in .w>span,.w.in>span{transform:none}
+.tl li{position:relative;overflow:hidden}
+.tl li::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(240,168,58,.22) 50%,transparent 70%);background-size:250% 100%;background-position:-100% 0;transition:background-position .9s}
+.tl li:hover::after{background-position:200% 0}
+.tilt{transition:transform .15s ease-out,box-shadow .3s;will-change:transform;transform-style:preserve-3d}
+.tilt:hover{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card:hover h3,.big:hover h3{animation:wob .6s}
+.tlfoot img,.jr .stage,.twins img,.album .ph{transition:transform .5s}
+.tlfoot img:hover,.twins img:hover{transform:scale(1.03) rotate(-1deg)}
+/* floating records in the green room */
+.mad{overflow:hidden}
+html,body{overflow-x:clip}
+.mad .rec{position:absolute;width:120px;height:120px;border-radius:50%;background:repeating-radial-gradient(circle,#0e1a13 0 2px,#173d2a 2px 4px);opacity:.5;animation:floaty 7s ease-in-out infinite;pointer-events:none;z-index:1}
+.mad .rec::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--amber)}
+.mad .wrap{z-index:2}
+.album .ph.mask img{animation:wob 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.kd .hero2 img{transition:transform .5s}
+.kd .hero2:hover img{transform:translateY(-12px) rotate(2deg)}
+.yr[data-count]{display:inline-block;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+ .hero img,.hero .eqbg i,.marq div,.mad .rec,.album .ph.mask img,.hero .cta{animation:none!important}
+ .js .rv,.js .rl,.js .rr,.w>span{opacity:1!important;transform:none!important;transition:none!important}
+ .glow,.progress{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(23,19,15,.94);border-bottom:1px solid var(--line)}
@@ -48,7 +117,7 @@ a{color:inherit}
 .hero img{width:100%;max-width:460px;justify-self:center}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:280px;order:-1}}
 </style>
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="eqbg" aria-hidden="true"></div><div class="wrap">
 <div><p class="kick">GEAR 210, Origins of Jazz Music</p>
 <h1>Jazz never left. It got sampled.</h1>
 <p class="sub">How jazz and hip-hop became one long conversation</p>
@@ -57,6 +126,8 @@ a{color:inherit}
 <img src="img/cover-vinyl-record.png" alt="A black vinyl record with an amber label" width="639" height="631">
 </div></header>
 
+<div class="marq" aria-hidden="true"><div><span>Jazz</span><span>Bebop</span><span>Sample</span><span>Loop</span><span>Break</span><span>Scratch</span><span>Groove</span><span>Crate-digging</span><span>Flow</span><span>Beat</span><span>Jazz</span><span>Bebop</span><span>Sample</span><span>Loop</span><span>Break</span><span>Scratch</span><span>Groove</span><span>Crate-digging</span><span>Flow</span><span>Beat</span></div></div>
+<div class="marq alt" aria-hidden="true"><div><span>Jazz</span><span>Bebop</span><span>Sample</span><span>Loop</span><span>Break</span><span>Scratch</span><span>Groove</span><span>Crate-digging</span><span>Flow</span><span>Beat</span><span>Jazz</span><span>Bebop</span><span>Sample</span><span>Loop</span><span>Break</span><span>Scratch</span><span>Groove</span><span>Crate-digging</span><span>Flow</span><span>Beat</span></div></div>
 <style>
 .sec{padding:84px 0}
 .sec h2{font-size:clamp(32px,5vw,60px);margin-bottom:12px;max-width:20ch}
@@ -83,7 +154,7 @@ a{color:inherit}
 <li><span class="y">1990–93</span><span class="tag">Both</span><p class="t">Jazz rap breaks through</p></li>
 <li><span class="y">2015</span><span class="tag">Both</span><p class="t">Kendrick Lamar’s To Pimp a Butterfly</p></li>
 </ol>
-<div class="tlfoot"><img src="img/timeline-street-mural.jpg" alt="A painted street mural on a city wall" width="1120" height="600" loading="lazy"><p>First the horn, then the turntable.</p></div>
+<div class="tlfoot"><img data-par="0.04" src="img/timeline-street-mural.jpg" alt="A painted street mural on a city wall" width="1120" height="600" loading="lazy"><p>First the horn, then the turntable.</p></div>
 </div></section>
 
 <style>
@@ -144,7 +215,7 @@ a{color:inherit}
 <section class="sec jr" id="jazzrap"><div class="wrap">
 <h2>In the early 1990s, jazz rap found its sound</h2>
 <p class="lead">Four records where rappers and jazz players shared the same room.</p>
-<img class="stage" src="img/jazzrap-stage-photo.png" alt="A DJ booth on a stage with a banner behind it" width="1280" height="640" loading="lazy">
+<img class="stage" data-par="0.05" src="img/jazzrap-stage-photo.png" alt="A DJ booth on a stage with a banner behind it" width="1280" height="640" loading="lazy">
 <div class="cards">
 <div class="card"><span class="k">1990</span><h3>Gang Starr “Jazz Thing”</h3><p>Made for Spike Lee’s film Mo’ Better Blues, with saxophonist Branford Marsalis.</p></div>
 <div class="card"><span class="k">1991</span><h3>A Tribe Called Quest</h3><p>The Low End Theory features jazz bass legend Ron Carter on “Verses from the Abstract.”</p></div>
@@ -227,102 +298,175 @@ a{color:inherit}
 </div></section>
 
 <style>
-.lab{background:var(--amber);color:var(--ink)}
+.lab{background:var(--amber);color:var(--ink);overflow:hidden}
 .lab h2{max-width:18ch}
 .lab .lead{color:#3B2E1D}
 .how{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 34px;padding:0;list-style:none}
 .how li{background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:999px;font-weight:600;font-size:16px}
 .how li b{color:var(--amber);margin-right:6px}
-.pairs{display:flex;flex-direction:column;gap:22px}
-.pair{background:var(--ink);color:var(--cream);padding:26px;border-radius:10px}
-.pair header{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.pairs{display:flex;flex-direction:column;gap:26px}
+.pair{background:var(--ink);color:var(--cream);padding:26px;border-radius:14px;position:relative}
+.pair header{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .pn{font:700 20px var(--display);color:var(--amber)}
-.pair h3{font-size:clamp(22px,3vw,32px)}
+.pair h3{font-size:clamp(22px,3vw,32px);margin-right:auto}
+.pairbtn{border:0;cursor:pointer;background:var(--coral);color:var(--ink);font:600 15px var(--body);padding:11px 20px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+.pairbtn:hover{filter:brightness(1.1)}
+.pair.running .pairbtn{background:var(--cream)}
 .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
-.arrow{align-self:center;font:700 36px var(--display);color:var(--amber)}
-.step{background:var(--ink2);padding:20px;border-radius:8px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--muted)}
+.arrow{align-self:center;font:700 40px var(--display);color:var(--amber);transition:transform .4s}
+.pair.running .arrow{animation:wob .5s infinite}
+.step{background:var(--ink2);padding:20px;border-radius:12px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--muted);transition:box-shadow .3s,transform .3s}
 .step.hh{border-top-color:var(--amber)}
+.step.playing{box-shadow:0 0 0 2px var(--amber),0 20px 50px rgba(240,168,58,.22);transform:translateY(-4px)}
 .badge{display:flex;align-items:center;gap:10px;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .badge span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--ink);font:700 15px var(--display);letter-spacing:0}
 .step.hh .badge{color:var(--amber)}
 .step.hh .badge span{background:var(--amber)}
+.pl{display:flex;gap:18px;align-items:center}
+.dw{position:relative;flex:none;width:118px;height:118px}
+.disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0b0907 0 2px,#221b15 2px 4px);box-shadow:0 10px 26px rgba(0,0,0,.55);animation:spin 3s linear infinite;animation-play-state:paused}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.12) 25%,transparent 32% 70%,rgba(255,255,255,.1) 75%,transparent 82%)}
+.disc i{position:absolute;inset:33%;border-radius:50%;background:var(--amber) center/cover no-repeat;box-shadow:0 0 0 3px #0b0907}
+.playing .disc{animation-play-state:running}
+.pbtn{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;cursor:pointer;background:var(--cream);box-shadow:0 4px 14px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .2s}
+.pbtn:hover{transform:scale(1.15)}
+.pbtn::before{content:"";width:16px;height:18px;background:var(--ink);clip-path:polygon(18% 4%,96% 50%,18% 96%);margin-left:3px}
+.playing .pbtn::before{clip-path:none;margin-left:0;width:16px;background:linear-gradient(90deg,var(--ink) 0 36%,transparent 36% 64%,var(--ink) 64%)}
+.nopv .pbtn::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);width:14px;height:14px;margin:0;background:none;border:2px solid var(--ink);border-radius:50%;border-top-color:transparent;animation:spin 1s linear infinite}
+.meta{min-width:0;flex:1}
 .trk{font-weight:600;font-size:20px;line-height:1.25}
 .art{color:var(--muted)}
-.vid{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;margin-top:10px}
-.vid iframe{width:100%;height:100%;border:0;display:block}
-.poster{position:relative;display:block;width:100%;height:100%;text-decoration:none;background:#000}
-.poster img{width:100%;height:100%;object-fit:cover;opacity:.75}
-.poster span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--amber);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:999px;white-space:nowrap}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.btn{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+.bar{margin-top:10px;height:8px;background:#3a3027;border-radius:99px;cursor:pointer;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:99px}
+.time{font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--muted);min-height:1.4em}
+.eq{display:flex;align-items:flex-end;gap:4px;height:34px}
+.eq i{width:6px;height:100%;background:var(--amber);border-radius:2px;transform-origin:50% 100%;transform:scaleY(.12);animation:bar .9s ease-in-out infinite;animation-play-state:paused}
+.eq i:nth-child(2){animation-duration:.6s}.eq i:nth-child(3){animation-duration:1.1s}.eq i:nth-child(4){animation-duration:.75s}.eq i:nth-child(5){animation-duration:1s}.eq i:nth-child(6){animation-duration:.65s}.eq i:nth-child(7){animation-duration:.85s}.eq i:nth-child(8){animation-duration:1.2s}
+.playing .eq i{animation-play-state:running}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px}
 .btn.alt{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--line)}
-.btn:hover{filter:brightness(1.1)}
-.cue{margin-top:16px;color:var(--cream)}
+.cue{margin-top:16px}
 .cue strong{color:var(--amber)}
-.note{margin-top:26px;font-size:15px;color:#3B2E1D;max-width:70ch}
+.note{margin-top:26px;font-size:14px;color:#3B2E1D;max-width:70ch}
 .live{margin-top:56px}
 .live h3{font-size:clamp(28px,4vw,44px);margin-bottom:6px}
-.live ol{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.live .vid{grid-column:2/-1;margin-top:0}
-.live li{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;background:var(--ink);color:var(--cream);padding:18px 22px;border-radius:10px}
-.live .yr{font:700 26px var(--display);color:var(--amber)}
+.livegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.livegrid .step{border-top-color:var(--coral)}
+.livegrid .yrn{font:700 22px var(--display);color:var(--amber)}
 .hands{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.hands div{background:var(--cream);padding:20px;border-radius:10px}
+.hands div{background:var(--cream);padding:20px;border-radius:12px}
 .hands b{display:block;font:700 22px var(--display);text-transform:uppercase;margin-bottom:4px}
 .hands h4{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;grid-column:1/-1;color:#3B2E1D}
-@media (max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.live li{grid-template-columns:60px 1fr}.live li .btns{grid-column:1/-1;margin-top:0}.hands{grid-template-columns:1fr}}
+.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:40;background:var(--ink);color:var(--cream);border:2px solid var(--amber);border-radius:999px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.dock.on{transform:translate(-50%,0)}
+.dock .eq{height:22px}
+.dock .eq i{animation-play-state:running}
+.dock p{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.dock button{border:0;cursor:pointer;background:var(--amber);color:var(--ink);font-weight:600;border-radius:999px;padding:9px 16px}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.livegrid{grid-template-columns:1fr}.hands{grid-template-columns:1fr}.pl{gap:14px}.dw{width:96px;height:96px}}
+@media (prefers-reduced-motion:reduce){.disc,.eq i,.pair.running .arrow{animation:none!important}.eq i{transform:scaleY(.6)}}
 </style>
 <section class="sec lab" id="listen"><div class="wrap">
 <h2>Listening lab: original first, then the hip-hop version</h2>
-<p class="lead">Play step 1, then step 2, and listen for what the producer kept. Press play on each player. If a player will not load, use the Open on YouTube button under it.</p>
+<p class="lead">Press the big button on each record, or hit “Play the pair” and the original plays first, then the hip-hop track.</p>
 <ul class="how"><li><b>1</b>Play the original</li><li><b>2</b>Play the hip-hop track</li><li><b>3</b>Raise a hand when you hear the match</li></ul>
 <div class="pairs">
-<article class="pair"><header><span class="pn">01</span><h3>Art Blakey to Digable Planets</h3></header>
-<div class="flow"><div class="step orig"><p class="badge"><span>1</span>Original</p>
-<p class="trk">Stretching</p><p class="art">Art Blakey and the Jazz Messengers</p>
-<div class="vid" data-id="CdcFM1YarsY" data-title="Art Blakey and the Jazz Messengers - Stretching"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=CdcFM1YarsY" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Art+Blakey+Jazz+Messengers+Stretching" target="_blank" rel="noopener">Search on Spotify</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh"><p class="badge"><span>2</span>Hip-hop version</p>
-<p class="trk">Rebirth of Slick (Cool Like Dat)</p><p class="art">Digable Planets</p>
-<div class="vid" data-id="kSa7cKUtt5M" data-title="Digable Planets - Rebirth of Slick (Cool Like Dat)"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=kSa7cKUtt5M" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Digable+Planets+Rebirth+of+Slick+Cool+Like+Dat" target="_blank" rel="noopener">Search on Spotify</a></p></div></div>
+<article class="pair"><header><span class="pn">01</span><h3>Art Blakey to Digable Planets</h3><button class="pairbtn" type="button">&#9654; Play the pair</button></header>
+<div class="flow"><div class="step orig" data-key="blakey"><p class="badge"><span>1</span>Original</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Art Blakey and the Jazz Messengers, Stretching"></button></div>
+<div class="meta"><p class="trk">Stretching</p><p class="art">Art Blakey and the Jazz Messengers</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=CdcFM1YarsY" target="_blank" rel="noopener">Open on YouTube</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh" data-key="digable"><p class="badge"><span>2</span>Hip-hop version</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Digable Planets, Rebirth of Slick (Cool Like Dat)"></button></div>
+<div class="meta"><p class="trk">Rebirth of Slick (Cool Like Dat)</p><p class="art">Digable Planets</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=kSa7cKUtt5M" target="_blank" rel="noopener">Open on YouTube</a></p></div></div>
 <p class="cue"><strong>Listen for:</strong> Digable Planets loop Art Blakey’s Jazz Messengers on this track. It won a Grammy in 1994.</p></article>
-<article class="pair"><header><span class="pn">02</span><h3>Bill Evans to Madvillain</h3></header>
-<div class="flow"><div class="step orig"><p class="badge"><span>1</span>Original</p>
-<p class="trk">Nardis (live at the Montreux Jazz Festival, 1968)</p><p class="art">Bill Evans</p>
-<div class="vid" data-id="OkcXTIjtNxg" data-title="Bill Evans - Nardis (live at the Montreux Jazz Festival, 1968)"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=OkcXTIjtNxg" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Bill+Evans+Nardis+Montreux+Jazz+Festival+1968" target="_blank" rel="noopener">Search on Spotify</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh"><p class="badge"><span>2</span>Hip-hop version</p>
-<p class="trk">Raid</p><p class="art">Madvillain feat. M.E.D.</p>
-<div class="vid" data-id="Y8eopWPE0Vg" data-title="Madvillain feat. M.E.D. - Raid"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=Y8eopWPE0Vg" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Madvillain+Raid" target="_blank" rel="noopener">Search on Spotify</a></p></div></div>
+<article class="pair"><header><span class="pn">02</span><h3>Bill Evans to Madvillain</h3><button class="pairbtn" type="button">&#9654; Play the pair</button></header>
+<div class="flow"><div class="step orig" data-key="evans"><p class="badge"><span>1</span>Original</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Bill Evans, Nardis (live, Montreux 1968)"></button></div>
+<div class="meta"><p class="trk">Nardis (live, Montreux 1968)</p><p class="art">Bill Evans</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=OkcXTIjtNxg" target="_blank" rel="noopener">Open on YouTube</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh" data-key="raid"><p class="badge"><span>2</span>Hip-hop version</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Madvillain feat. M.E.D., Raid"></button></div>
+<div class="meta"><p class="trk">Raid</p><p class="art">Madvillain feat. M.E.D.</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=Y8eopWPE0Vg" target="_blank" rel="noopener">Open on YouTube</a></p></div></div>
 <p class="cue"><strong>Listen for:</strong> Madlib built “Raid” on a sample of this jazz piano trio recording.</p></article>
-<article class="pair"><header><span class="pn">03</span><h3>Donald Byrd to Madlib and MF DOOM</h3></header>
-<div class="flow"><div class="step orig"><p class="badge"><span>1</span>Original</p>
-<p class="trk">Stepping Into Tomorrow (1975)</p><p class="art">Donald Byrd</p>
-<div class="vid" data-id="0D-GGaM6ofM" data-title="Donald Byrd - Stepping Into Tomorrow (1975)"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=0D-GGaM6ofM" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Donald+Byrd+Stepping+Into+Tomorrow+1975" target="_blank" rel="noopener">Search on Spotify</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh"><p class="badge"><span>2</span>Hip-hop version</p>
-<p class="trk">Stepping Into Tomorrow</p><p class="art">Madlib feat. MF DOOM</p>
-<div class="vid" data-id="B4Vzb9EbKm0" data-title="Madlib feat. MF DOOM - Stepping Into Tomorrow"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=B4Vzb9EbKm0" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Madlib+Shades+of+Blue+Stepping+Into+Tomorrow+MF+DOOM" target="_blank" rel="noopener">Search on Spotify</a></p></div></div>
+<article class="pair"><header><span class="pn">03</span><h3>Donald Byrd to Madlib and MF DOOM</h3><button class="pairbtn" type="button">&#9654; Play the pair</button></header>
+<div class="flow"><div class="step orig" data-key="byrd"><p class="badge"><span>1</span>Original</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Donald Byrd, Stepping Into Tomorrow (1975)"></button></div>
+<div class="meta"><p class="trk">Stepping Into Tomorrow (1975)</p><p class="art">Donald Byrd</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=0D-GGaM6ofM" target="_blank" rel="noopener">Open on YouTube</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh" data-key="madlib"><p class="badge"><span>2</span>Hip-hop version</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Madlib feat. MF DOOM, Stepping Into Tomorrow"></button></div>
+<div class="meta"><p class="trk">Stepping Into Tomorrow</p><p class="art">Madlib feat. MF DOOM</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=B4Vzb9EbKm0" target="_blank" rel="noopener">Open on YouTube</a></p></div></div>
 <p class="cue"><strong>Listen for:</strong> From Madlib’s Blue Note album Shades of Blue (2003). It flips Byrd’s 1975 album of the same name.</p></article>
-<article class="pair"><header><span class="pn">04</span><h3>Quincy Jones to Madvillain</h3></header>
-<div class="flow"><div class="step orig"><p class="badge"><span>1</span>Original</p>
-<p class="trk">Ironside theme (TV series, 1967 to 1975)</p><p class="art">Quincy Jones</p>
-<div class="vid" data-id="9WcU_PrauOQ" data-title="Quincy Jones - Ironside theme (TV series, 1967 to 1975)"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=9WcU_PrauOQ" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Quincy+Jones+Ironside+theme" target="_blank" rel="noopener">Search on Spotify</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh"><p class="badge"><span>2</span>Hip-hop version</p>
-<p class="trk">All Caps</p><p class="art">Madvillain</p>
-<div class="vid" data-id="gSJeHDlhYls" data-title="Madvillain - All Caps"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=gSJeHDlhYls" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Madvillain+All+Caps" target="_blank" rel="noopener">Search on Spotify</a></p></div></div>
+<article class="pair"><header><span class="pn">04</span><h3>Quincy Jones to Madvillain</h3><button class="pairbtn" type="button">&#9654; Play the pair</button></header>
+<div class="flow"><div class="step orig" data-key="ironside"><p class="badge"><span>1</span>Original</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Quincy Jones, Ironside theme (TV series)"></button></div>
+<div class="meta"><p class="trk">Ironside theme (TV series)</p><p class="art">Quincy Jones</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=9WcU_PrauOQ" target="_blank" rel="noopener">Open on YouTube</a></p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="step hh" data-key="allcaps"><p class="badge"><span>2</span>Hip-hop version</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Madvillain, All Caps"></button></div>
+<div class="meta"><p class="trk">All Caps</p><p class="art">Madvillain</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=gSJeHDlhYls" target="_blank" rel="noopener">Open on YouTube</a></p></div></div>
 <p class="cue"><strong>Listen for:</strong> The main melody of “All Caps” comes from Quincy Jones’s theme for the detective series Ironside. This one is a TV theme, not a jazz record.</p></article>
-</div>
-<p class="note">Players load from YouTube. Some uploads block embedding or show only the cover art, and the Spotify buttons open a search, so check the title and artist before you play it for the class.</p>
 
+</div>
+<p class="note">Each player plays a 30-second preview supplied by the Apple iTunes Search API, so no song is hosted on this site. The line under each record shows which version was found. If a preview is missing, the record opens the full track on YouTube instead.</p>
 <div class="live"><h3>Bonus round: jazz players on hip-hop records</h3>
 <p class="lead" style="margin-bottom:0">No sample here. These are jazz musicians and jazz ideas on the record itself.</p>
-<ol>
-<li><span class="yr">1990</span><div><p class="trk">Gang Starr, “Jazz Thing”</p><p class="art">Made for Spike Lee’s film Mo’ Better Blues, with saxophonist Branford Marsalis.</p></div><div class="vid" data-id="xi1iJlmyz1s" data-title="Gang Starr - Jazz Thing"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=xi1iJlmyz1s" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Gang+Starr+Jazz+Thing" target="_blank" rel="noopener">Spotify</a></p></li>
-<li><span class="yr">1991</span><div><p class="trk">A Tribe Called Quest, “Verses from the Abstract”</p><p class="art">The Low End Theory features jazz bass legend Ron Carter.</p></div><div class="vid" data-id="sIqm40Y0LVw" data-title="A Tribe Called Quest - Verses from the Abstract"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=sIqm40Y0LVw" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/A+Tribe+Called+Quest+Verses+from+the+Abstract" target="_blank" rel="noopener">Spotify</a></p></li>
-<li><span class="yr">1983</span><div><p class="trk">Herbie Hancock, “Rockit”</p><p class="art">A jazz pianist, a DJ named Grandmixer D.ST and turntable scratching. It won a Grammy.</p></div><div class="vid" data-id="qglh-WA-5hM" data-title="Herbie Hancock - Rockit"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=qglh-WA-5hM" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Herbie+Hancock+Rockit" target="_blank" rel="noopener">Spotify</a></p></li>
-<li><span class="yr">2015</span><div><p class="trk">Kendrick Lamar, “These Walls”</p><p class="art">From To Pimp a Butterfly, which mixes rap with funk, soul and jazz.</p></div><div class="vid" data-id="AHNK4k3Cr24" data-title="Kendrick Lamar - These Walls"></div><p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=AHNK4k3Cr24" target="_blank" rel="noopener">Open on YouTube</a><a class="btn alt" href="https://open.spotify.com/search/Kendrick+Lamar+These+Walls" target="_blank" rel="noopener">Spotify</a></p></li>
-</ol></div>
+<div class="livegrid">
+<div class="step lv" data-key="jazzthing"><p class="badge"><span>90</span>Bonus, 1990</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Gang Starr, Jazz Thing"></button></div>
+<div class="meta"><p class="trk">Jazz Thing</p><p class="art">Gang Starr</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<p class="art">Made for Spike Lee’s film Mo’ Better Blues, with saxophonist Branford Marsalis.</p>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=xi1iJlmyz1s" target="_blank" rel="noopener">Open on YouTube</a></p></div>
+<div class="step lv" data-key="verses"><p class="badge"><span>91</span>Bonus, 1991</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: A Tribe Called Quest, Verses from the Abstract"></button></div>
+<div class="meta"><p class="trk">Verses from the Abstract</p><p class="art">A Tribe Called Quest</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<p class="art">The Low End Theory features jazz bass legend Ron Carter.</p>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=sIqm40Y0LVw" target="_blank" rel="noopener">Open on YouTube</a></p></div>
+<div class="step lv" data-key="rockit"><p class="badge"><span>83</span>Bonus, 1983</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Herbie Hancock, Rockit"></button></div>
+<div class="meta"><p class="trk">Rockit</p><p class="art">Herbie Hancock</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<p class="art">A jazz pianist, a DJ named Grandmixer D.ST and turntable scratching. It won a Grammy.</p>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=qglh-WA-5hM" target="_blank" rel="noopener">Open on YouTube</a></p></div>
+<div class="step lv" data-key="walls"><p class="badge"><span>15</span>Bonus, 2015</p>
+<div class="pl"><div class="dw"><div class="disc"><i></i></div><button class="pbtn" type="button" aria-label="Play or pause: Kendrick Lamar, These Walls"></button></div>
+<div class="meta"><p class="trk">These Walls</p><p class="art">Kendrick Lamar</p><div class="bar" role="presentation"><i></i></div><p class="time">0:00 / 0:30</p></div></div>
+<p class="art">From To Pimp a Butterfly, which mixes rap with funk, soul and jazz.</p>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src" aria-live="polite"></p>
+<p class="btns"><a class="btn alt yt" href="https://www.youtube.com/watch?v=AHNK4k3Cr24" target="_blank" rel="noopener">Open on YouTube</a></p></div>
 
+</div></div>
 <div class="hands"><h4>Hands up when you hear…</h4>
 <div><b>A loop</b>A short phrase that repeats like a beat.</div>
 <div><b>A live horn or bass</b>Someone playing it, not a sample.</div>
 <div><b>A scratch</b>The turntable used as an instrument.</div></div>
 </div></section>
-
+<div class="dock" id="dock" aria-live="polite"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><p id="dockt">Nothing playing</p><button id="dockb" type="button">Stop</button></div>
 <style>
 .end{background:var(--ink2)}
 .end .wrap{display:grid;grid-template-columns:1fr 280px;gap:44px;align-items:center}
@@ -360,17 +504,7 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 <li><b>MusicRadar and Albumism</b><span>The sampling behind “All Caps”</span></li>
 <li><b>Wikipedia</b><span>Kool Herc, SP-1200, Akai MPC, Madlib, Shades of Blue, Madvillainy</span></li>
 </ul></div></section>
-<footer><div class="wrap">GEAR 210, Origins of Jazz Music. Pelin Kapankaya, 20240103043.</div></footer>
-<script>
-(function(){
-var boxes=[].slice.call(document.querySelectorAll('.vid'));
-function fallback(el){var id=el.getAttribute('data-id');el.innerHTML='<a class="poster" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a>';}
-if(location.protocol!=='https:'&&location.protocol!=='http:'||location.hostname==='localhost'&&false){boxes.forEach(fallback);return;}
-window.onYouTubeIframeAPIReady=function(){boxes.forEach(function(el){var id=el.getAttribute('data-id'),h=document.createElement('div');el.appendChild(h);
-try{new YT.Player(h,{videoId:id,width:'100%',height:'100%',playerVars:{rel:0,playsinline:1},events:{onError:function(){fallback(el)}}});}catch(e){fallback(el)}});};
-var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){boxes.forEach(fallback)};document.head.appendChild(s);
-setTimeout(function(){if(!window.YT||!window.YT.Player)boxes.forEach(function(el){if(!el.firstChild||!el.querySelector('iframe'))fallback(el)})},8000);
-})();
-</script>
+<footer><div class="wrap">GEAR 210, Origins of Jazz Music. Pelin Kapankaya, 20240103043. Song previews from the Apple iTunes Search API.</div></footer>
+<script src="app.js"></script>
 </body>
 </html>
