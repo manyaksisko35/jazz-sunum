@@ -112,6 +112,17 @@ html,body{overflow-x:clip}
 @keyframes dglow{0%{filter:drop-shadow(0 0 40px #5CFF8A) brightness(1.5)}100%{filter:drop-shadow(0 0 0 transparent) brightness(1)}}
 @media (prefers-reduced-motion:reduce){.doomflash,.doomalb .bolts{display:none}}
 </style>
+<style>
+.album .ph.mask{position:relative;perspective:900px}
+.album .ph.mask img{width:auto;height:auto;max-width:min(84%,325px);max-height:min(92%,398px);object-fit:contain;animation:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ph.mask .m3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:grab;transform:rotateY(-90deg)}
+.ph.mask .m3d:active{cursor:grabbing}
+.ph.mask.to3d img{animation:mflipout .33s ease-in forwards}
+.ph.mask .m3d.show{animation:mflipin .55s cubic-bezier(.2,.9,.3,1.1) forwards}
+.ph.mask.is3d img{visibility:hidden}
+@keyframes mflipout{to{transform:rotateY(90deg);opacity:.2}}
+@keyframes mflipin{from{opacity:1;transform:rotateY(-90deg)}to{opacity:1;transform:rotateY(0)}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>

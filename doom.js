@@ -3,6 +3,25 @@ var mask=document.querySelector('.album .ph.mask');if(!mask)return;
 var alb=mask.closest('.album');alb.classList.add('doomalb');
 var cv=document.createElement('canvas');cv.className='bolts';alb.appendChild(cv);
 var fl=document.createElement('div');fl.className='doomflash';alb.appendChild(fl);
+var m3={api:null,ready:null,on:false,tried:false};
+function boot3d(){
+  if(m3.tried)return m3.ready;m3.tried=true;
+  m3.ready=import('./vendor/mask3d.js').then(function(mod){
+    if(!mod.webglOK())throw new Error('nowebgl');
+    var c=document.createElement('canvas');c.className='m3d';c.setAttribute('aria-label','A 3D model of the MF DOOM mask. Drag to rotate it.');c.setAttribute('role','img');
+    mask.appendChild(c);
+    return mod.createMask(c,{url:'models/mf-doom-mask.glb',dracoPath:'vendor/draco/'}).then(function(a){m3.api=a;m3.canvas=c;return a});
+  }).catch(function(){m3.api=null;return null});
+  return m3.ready;
+}
+function turn3d(){
+  if(m3.on)return;
+  boot3d().then(function(a){
+    if(!a||m3.on)return;m3.on=true;
+    mask.classList.add('to3d');
+    setTimeout(function(){a.resize();a.start();m3.canvas.classList.add('show');mask.classList.add('is3d');a.strike()},330);
+  });
+}
 var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,bolts=[],raf=0,visible=false,timer=0;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){dpr=Math.min(2,window.devicePixelRatio||1);var r=alb.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
@@ -21,7 +40,7 @@ function strike(tx,ty){
     var segs=[];bolt(sx,-10,ex,ey,Math.max(60,H*.35),segs);
     bolts.push({s:segs,born:performance.now(),life:380+Math.random()*220,w:1.5+Math.random()*2});
   }
-  alb.classList.remove('hit');void alb.offsetWidth;alb.classList.add('hit');
+  alb.classList.remove('hit');void alb.offsetWidth;alb.classList.add('hit');if(m3.on&&m3.api)m3.api.strike();
   if(!raf)raf=requestAnimationFrame(draw);
 }
 function draw(now){
@@ -47,9 +66,10 @@ function storm(){
 size();addEventListener('resize',size);
 if(!reduce){
   new IntersectionObserver(function(es){es.forEach(function(e){
-    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);clearTimeout(timer);timer=setTimeout(storm,2600)}
-    else if(!v){visible=false;clearTimeout(timer)}
+    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);setTimeout(turn3d,900);if(m3.on&&m3.api)m3.api.start();clearTimeout(timer);timer=setTimeout(storm,2600)}
+    else if(!v){visible=false;clearTimeout(timer);if(m3.api)m3.api.stop()}
   })},{threshold:.45}).observe(alb);
+  new IntersectionObserver(function(es){if(es[0].isIntersecting){boot3d();this.disconnect()}},{rootMargin:'700px 0px'}).observe(alb);
   function pt(e){var r=alb.getBoundingClientRect();strike(e.clientX-r.left,e.clientY-r.top)}
   mask.addEventListener('pointerenter',pt);mask.addEventListener('click',pt);
 }
