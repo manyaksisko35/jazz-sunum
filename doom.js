@@ -16,12 +16,23 @@ function boot3d(){
   }).catch(function(){m3.api=null;return null});
   return m3.ready;
 }
+var tm3=[];
+function later(f,ms){tm3.push(setTimeout(f,ms))}
+function clr3(){tm3.forEach(clearTimeout);tm3=[]}
+function toPhoto(soft){
+  var c=m3.canvas;clr3();
+  var fin=function(){if(c){c.classList.remove('show','hide')}mask.classList.remove('is3d','to3d');if(m3.api)m3.api.stop();m3.on=false;
+    if(!soft){var im=mask.querySelector('img');if(im){mask.classList.add('back');later(function(){mask.classList.remove('back')},650)}}};
+  if(soft||!c){fin();return}
+  c.classList.add('hide');later(fin,340);
+}
 function turn3d(){
   if(m3.on)return;
   boot3d().then(function(a){
     if(!a||m3.on)return;m3.on=true;
     mask.classList.add('to3d');
-    setTimeout(function(){a.resize();a.start();m3.canvas.classList.add('show');mask.classList.add('is3d');a.strike()},330);
+    later(function(){a.resize();a.start();m3.canvas.classList.remove('hide');m3.canvas.classList.add('show');mask.classList.add('is3d');a.strike()},330);
+    later(function(){toPhoto(false)},330+550+5000);
   });
 }
 var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,bolts=[],raf=0,visible=false,timer=0;
@@ -69,8 +80,8 @@ function storm(){
 size();addEventListener('resize',size);addEventListener('lite',function(){if(m3.api)m3.api.stop()});
 if(!reduce){
   new IntersectionObserver(function(es){es.forEach(function(e){
-    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);setTimeout(turn3d,900);if(m3.on&&m3.api&&!lt())m3.api.start();clearTimeout(timer);timer=setTimeout(storm,2600)}
-    else if(!v){visible=false;clearTimeout(timer);if(m3.api)m3.api.stop()}
+    var v=e.isIntersecting;if(v&&!visible){visible=true;size();setTimeout(function(){strike();setTimeout(strike,170)},250);setTimeout(turn3d,900);clearTimeout(timer);timer=setTimeout(storm,2600)}
+    else if(!v){visible=false;clearTimeout(timer);if(m3.api)m3.api.stop();if(m3.on||tm3.length)toPhoto(true)}
   })},{threshold:.45}).observe(alb);
   new IntersectionObserver(function(es){if(es[0].isIntersecting){boot3d();this.disconnect()}},{rootMargin:'700px 0px'}).observe(alb);
   function pt(e){var r=alb.getBoundingClientRect();strike(e.clientX-r.left,e.clientY-r.top)}

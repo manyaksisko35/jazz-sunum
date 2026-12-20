@@ -120,6 +120,10 @@ html,body{overflow-x:clip}
 .ph.mask.to3d img{animation:mflipout .33s ease-in forwards}
 .ph.mask .m3d.show{animation:mflipin .55s cubic-bezier(.2,.9,.3,1.1) forwards}
 .ph.mask.is3d img{visibility:hidden}
+.ph.mask .m3d.hide{animation:mflipout3 .33s ease-in forwards}
+.ph.mask.back img{animation:mflipback .55s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes mflipout3{from{opacity:1;transform:rotateY(0)}to{opacity:.2;transform:rotateY(90deg)}}
+@keyframes mflipback{from{opacity:.2;transform:rotateY(-90deg)}to{opacity:1;transform:rotateY(0)}}
 @keyframes mflipout{to{transform:rotateY(90deg);opacity:.2}}
 @keyframes mflipin{from{opacity:1;transform:rotateY(-90deg)}to{opacity:1;transform:rotateY(0)}}
 </style>
