@@ -10,7 +10,7 @@ function boot3d(){
     if(!mod.webglOK())throw new Error('nowebgl');
     var c=document.createElement('canvas');c.className='m3d';c.setAttribute('aria-label','A 3D model of the MF DOOM mask. Drag to rotate it.');c.setAttribute('role','img');
     mask.appendChild(c);
-    return mod.createMask(c,{url:'models/mf-doom-mask.glb',dracoPath:'vendor/draco/'}).then(function(a){m3.api=a;m3.canvas=c;return a});
+    return mod.createMask(c,{url:'models/mf-doom-mask.glb',dracoPath:'vendor/draco/'}).then(function(a){m3.api=a;m3.canvas=c;(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){a.renderOnce()});return a});
   }).catch(function(){m3.api=null;return null});
   return m3.ready;
 }
@@ -49,9 +49,9 @@ function draw(now){
   bolts.forEach(function(b){
     var k=1-(now-b.born)/b.life,fl2=(now-b.born<70)?1:(Math.random()<.35?.3:1);
     var a=Math.max(0,k)*fl2;
-    ctx.lineCap='round';ctx.shadowColor='#5CFF8A';ctx.shadowBlur=28;
+    ctx.lineCap='round';ctx.shadowColor='#5CFF8A';ctx.shadowBlur=12;
     ctx.strokeStyle='rgba(92,255,138,'+a*.8+')';ctx.lineWidth=b.w*3.2;stroke(b.s);
-    ctx.shadowBlur=10;ctx.strokeStyle='rgba(235,255,240,'+a+')';ctx.lineWidth=b.w;stroke(b.s);
+    ctx.shadowBlur=4;ctx.strokeStyle='rgba(235,255,240,'+a+')';ctx.lineWidth=b.w;stroke(b.s);
   });
   raf=bolts.length?requestAnimationFrame(draw):0;
   if(!raf)ctx.clearRect(0,0,W,H);
