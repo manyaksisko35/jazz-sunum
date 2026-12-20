@@ -130,6 +130,12 @@ html,body{overflow-x:clip}
 .mpcbg.on{opacity:.8}
 @media (max-width:860px){.mpcbg{right:-35%;top:150px;width:140%;height:440px}.mpcbg.on{opacity:.3}}
 </style>
+<style>
+.off,.off *{animation-play-state:paused!important}
+.tilt{will-change:auto}
+.hero .vwrap img{filter:none;will-change:transform}
+.vwrap{isolation:isolate}.vwrap::before{z-index:-1;content:"";position:absolute;left:10%;right:10%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.4),rgba(0,0,0,0) 70%);transform:translateY(22px);pointer-events:none}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -547,5 +553,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 <script src="scratch.js"></script>
 <script src="doom.js"></script>
 <script src="mpc.js"></script>
+<script src="perf.js"></script>
 </body>
 </html>

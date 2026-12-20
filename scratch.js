@@ -44,13 +44,17 @@ img.addEventListener('pointermove',function(e){
 });
 function up(){if(!drag)return;drag=false;wrap.classList.remove('grab');if(Math.abs(vel)>1500)vel=vel>0?1500:-1500}
 img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);img.addEventListener('lostpointercapture',up);
-function loop(now){
+var heroVis=true,raf=0;
+function wake(){if(!raf&&heroVis&&!document.hidden){t0=performance.now();raf=requestAnimationFrame(loop)}}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;wake()}).observe(wrap);
+document.addEventListener('visibilitychange',wake);
+function loop(now){raf=0;if(!heroVis&&!drag||document.hidden)return;
   var dt=Math.min(.05,(now-t0)/1000);t0=now;
   if(!drag){vel+=(IDLE-vel)*Math.min(1,dt*1.8);angle+=vel*dt}
   else if(now-lastT>60){vel*=.5}
   img.style.transform='rotate('+angle+'deg)';
   sound(vel);
-  requestAnimationFrame(loop);
+  raf=requestAnimationFrame(loop);
 }
-requestAnimationFrame(function(n){t0=n;loop(n)});
+wake();
 })();

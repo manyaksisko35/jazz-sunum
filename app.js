@@ -25,7 +25,7 @@ function count(el){var to=+el.getAttribute('data-count');if(reduce){el.textConte
 $$('.yr,.tl .y').forEach(function(el){var m=el.textContent.trim().match(/^(\d{4})$/);if(m){el.setAttribute('data-count',m[1]);if(io)io.observe(el)}});
 
 /* ---------- hero equalizer bars ---------- */
-var eqbg=$('.hero .eqbg');if(eqbg){var h='';for(var b=0;b<48;b++){h+='<i style="animation-duration:'+(0.7+Math.random()*1.1).toFixed(2)+'s;animation-delay:-'+(Math.random()*2).toFixed(2)+'s"></i>'}eqbg.innerHTML=h}
+var eqbg=$('.hero .eqbg');if(eqbg){var h='';for(var b=0;b<26;b++){h+='<i style="animation-duration:'+(0.7+Math.random()*1.1).toFixed(2)+'s;animation-delay:-'+(Math.random()*2).toFixed(2)+'s"></i>'}eqbg.innerHTML=h}
 
 /* ---------- floating records in the green room ---------- */
 var mad=$('.mad');if(mad){[[6,6,150],[84,14,110],[10,48,90],[88,58,170],[44,90,100],[70,84,80]].forEach(function(r,i){var d=document.createElement('div');d.className='rec';d.style.cssText='left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'px;height:'+r[2]+'px;animation-delay:-'+i*1.3+'s;animation-duration:'+(6+i)+'s';mad.appendChild(d)})}
