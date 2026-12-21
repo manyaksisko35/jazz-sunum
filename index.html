@@ -189,6 +189,18 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 .samp.fx .sintro{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;z-index:5;pointer-events:none;padding:0 6vw}
 .samp.fx .sintro span{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.98;letter-spacing:.01em;font-size:clamp(40px,7.2vw,112px);color:var(--cream);max-width:15ch;will-change:transform,opacity}
 </style>
+<style>
+.sec{position:relative}
+.m3slot{position:absolute;z-index:1;pointer-events:none;width:min(30vw,360px);aspect-ratio:1.35;right:max(3vw,calc(50% - 540px));top:70px;display:none}
+@media (min-width:861px){.m3slot{display:block}}
+#listen .m3slot{top:100px}
+#jazzrap .m3slot{width:min(17vw,210px);aspect-ratio:1;top:16px;right:max(5vw,calc(50% - 500px))}
+#legends .m3slot{width:min(24vw,280px);top:30px}
+#timeline .m3slot{top:60px}
+#kendrick .m3slot{top:90px}
+canvas.props3d{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5}
+html.lite .m3slot,html.lite canvas.props3d{display:none!important}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
@@ -240,7 +252,7 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 @media (max-width:760px){.tl{grid-template-columns:1fr 1fr}.tlfoot{grid-template-columns:1fr}}
 @media (max-width:460px){.tl{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="timeline"><div class="wrap">
+<section class="sec" id="timeline"><div class="m3slot" data-kind="trumpet" aria-hidden="true"></div><div class="wrap">
 <h2>Hip-hop arrived about 70 years after jazz, in the same tradition</h2>
 <p class="lead">Six moments, from New Orleans to a Grammy-winning rap album.</p>
 <ol class="tl">
@@ -311,7 +323,7 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 @media (max-width:980px){.jr .cards{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.jr .cards{grid-template-columns:1fr}}
 </style>
-<section class="sec jr" id="jazzrap"><div class="wrap">
+<section class="sec jr" id="jazzrap"><div class="m3slot" data-kind="mic" aria-hidden="true"></div><div class="wrap">
 <h2>In the early 1990s, jazz rap found its sound</h2>
 <p class="lead">Four records where rappers and jazz players shared the same room.</p>
 <img class="stage" data-par="0.05" src="img/jazzrap-stage-photo.png" alt="A DJ booth on a stage with a banner behind it" width="1280" height="640" loading="lazy">
@@ -333,7 +345,7 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 @media (max-width:860px){.lg .pairc{grid-template-columns:1fr}}
 @media (max-width:480px){.lg .big{grid-template-columns:1fr}.lg .big img{width:160px}}
 </style>
-<section class="sec lg" id="legends"><div class="wrap">
+<section class="sec lg" id="legends"><div class="m3slot" data-kind="phones" aria-hidden="true"></div><div class="wrap">
 <h2>Jazz legends joined in, too</h2>
 <p class="lead">Two jazz giants went to the hip-hop side of town.</p>
 <div class="pairc">
@@ -388,7 +400,7 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 @media (max-width:620px){.kd .hero2{grid-template-columns:1fr;padding:28px 24px 0}.kd .hero2 img{justify-self:center;width:220px}.kd .hero2 p.t{padding-bottom:0}}
 @media (max-width:420px){.kd ul{grid-template-columns:1fr}}
 </style>
-<section class="sec kd" id="kendrick"><div class="wrap">
+<section class="sec kd" id="kendrick"><div class="m3slot" data-kind="turntable" aria-hidden="true"></div><div class="wrap">
 <h2>In 2015, Kendrick Lamar put live jazz on a Grammy-winning rap album</h2>
 <p class="lead">Four jazz-trained players on one record.</p>
 <div class="hero2"><div><span class="k">Grammy Awards, 2016</span><div class="big">Best rap album</div><p class="t">To Pimp a Butterfly mixes rap with funk, soul and jazz.</p></div>
@@ -467,7 +479,7 @@ html{scrollbar-width:thin;scrollbar-color:#F0A83A #17130F}
 @media (max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.livegrid{grid-template-columns:1fr}.hands{grid-template-columns:1fr}.pl{gap:14px}.dw{width:96px;height:96px}}
 @media (prefers-reduced-motion:reduce){.disc,.eq i,.pair.running .arrow{animation:none!important}.eq i{transform:scaleY(.6)}}
 </style>
-<section class="sec lab" id="listen"><div class="wrap">
+<section class="sec lab" id="listen"><div class="m3slot" data-kind="boombox" aria-hidden="true"></div><div class="wrap">
 <h2>Listening lab: original first, then the hip-hop version</h2>
 <p class="lead">Press the big button on each record, or hit “Play the pair” and the original plays first, then the hip-hop track.</p>
 <ul class="how"><li><b>1</b>Play the original</li><li><b>2</b>Play the hip-hop track</li><li><b>3</b>Raise a hand when you hear the match</li></ul>
@@ -609,6 +621,7 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 <script src="scratch.js"></script>
 <script src="doom.js"></script>
 <script src="mpc.js"></script>
+<script src="props.js"></script>
 <script src="rail.js"></script>
 
 </body>
