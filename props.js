@@ -8,7 +8,7 @@ function boot(){
   import('./vendor/mask3d.js').then(function(mod){
     if(!mod.webglOK())return;
     cv=document.createElement('canvas');cv.className='props3d';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-    api=mod.createProps(cv,slots.map(function(el){return {el:el,kind:el.getAttribute('data-kind')}}),{still:reduce});
+    api=mod.createProps(cv,slots.map(function(el){return {el:el,kind:el.getAttribute('data-kind')}}),{still:reduce,dracoPath:'vendor/draco/'});
     vis.forEach(function(v,el){api.setVisible(el,v)});
   }).catch(function(){if(cv)cv.remove();api=null});
 }
